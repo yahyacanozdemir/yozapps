@@ -44,6 +44,8 @@ const dict = {
       "Sadelik bizim için bir tercih değil, ilke. Az ama öz; akıcı, dengeli ve göze huzur veren deneyimler sunuyoruz.",
 
     "teaser.holes.line": "Minimalist denge oyunu: eğ, dengede tut, kaç.",
+    "teaser.onetapjump.line":
+      "Tek dokunuşla dikey tırmanış: basılı tut, nişan al, zıpla.",
     "teaser.safeoto.line":
       "Kurumsal ikinci el ilanları tek platformda: incele, karşılaştır, güvenle al.",
     "teaser.cta": "Detayları Gör",
@@ -79,6 +81,33 @@ const dict = {
     "holes.stat3": "Kontrol Stili",
     "holes.stat4": "Çevrimdışı",
     "holes.status": "App Store'da çok yakında",
+
+    "onetapjump.badge": "İkinci Oyunumuz",
+    "onetapjump.tagline": "Tap · Hold · Leap",
+    "onetapjump.headline1": "Bas.",
+    "onetapjump.headline2": "Nişan al.",
+    "onetapjump.headline3": "Zıpla.",
+    "onetapjump.intro":
+      "One Tap Jump, tek dokunuşla oynanan dikey bir tırmanış oyunu: top küpün üzerinde zıplar, ekrana basılı tutarsın, nane yeşili bir imleç sağa sola süzülür ve tam doğru anda parmağını kaldırıp bir üst küpe atlarsın.",
+    "onetapjump.desc":
+      "Tam ortayı tutturursan PERFECT alır, komboyu büyütürsün. Her küpün üzerindeki sayı kalan zıplama hakkın; hakkın biterse düşersin. Sonu olmayan bir tırmanış, saf zamanlama meselesi.",
+    "onetapjump.f1.title": "Tek parmak, tek kural",
+    "onetapjump.f1.desc":
+      "Ekranda herhangi bir yere basılı tut, nane yeşili imleç süzülmeye başlasın. Bir üst küpün halkası hizaya geldiğinde bırak. Öğrenmesi saniyeler, bırakması zor.",
+    "onetapjump.f2.title": "Perfect'leri zincirle",
+    "onetapjump.f2.desc":
+      "Halkanın tam ortası PERFECT sayılır ve komboyu büyütür. Her puan bir elmas kazandırır; uzun kombolar üstüne ayrıca prim ekler.",
+    "onetapjump.f3.title": "Rüzgâr seni yukarı taşır",
+    "onetapjump.f3.desc":
+      "Komboyu ayakta tutarsan bir rüzgâr esintisi topu kendiliğinden birkaç kat yukarı fırlatır ve geçtiği her platformun puanını öder. Sabit bir düzeni yok; her turda başka bir anda gelir.",
+    "onetapjump.f4.title": "190 top görünümü",
+    "onetapjump.f4.desc":
+      "Degradeler, mücevherler, rünler, emoji, bayraklar ve galaksiler. Elmaslarını harca, dünya sıralamasında kendi topunla görün.",
+    "onetapjump.stat1": "Top Stili",
+    "onetapjump.stat2": "Tema",
+    "onetapjump.stat3": "Dil",
+    "onetapjump.stat4": "Çevrimdışı",
+    "onetapjump.status": "App Store'da çok yakında",
 
     "safeoto.badge": "App Store'da Yayında",
     "safeoto.tagline": "Güvenli · Hızlı · Kolay",
@@ -178,6 +207,8 @@ const dict = {
       "Simplicity is a principle, not a preference. Less but better; fluid, balanced, easy on the eye.",
 
     "teaser.holes.line": "A minimalist balance game: tilt, balance, escape.",
+    "teaser.onetapjump.line":
+      "A one-touch vertical climb: hold to aim, release to leap.",
     "teaser.safeoto.line":
       "Corporate second-hand car listings on one platform: browse, compare, buy with confidence.",
     "teaser.cta": "View Details",
@@ -213,6 +244,33 @@ const dict = {
     "holes.stat3": "Control Styles",
     "holes.stat4": "Offline",
     "holes.status": "Coming soon to the App Store",
+
+    "onetapjump.badge": "Our Second Game",
+    "onetapjump.tagline": "Tap · Hold · Leap",
+    "onetapjump.headline1": "Tap.",
+    "onetapjump.headline2": "Aim.",
+    "onetapjump.headline3": "Leap.",
+    "onetapjump.intro":
+      "One Tap Jump is a one-touch vertical climb: the ball bounces in place on a cube, you press and hold, a mint marker sweeps left and right — and you let go at exactly the right moment to leap to the cube above.",
+    "onetapjump.desc":
+      "Hit dead centre and you score a PERFECT that stacks your combo. The number on each cube is how many bounces you have left — run out and you fall. An endless climb, decided entirely by timing.",
+    "onetapjump.f1.title": "One finger, one rule",
+    "onetapjump.f1.desc":
+      "Press and hold anywhere and a mint marker starts sweeping. Let go when it lines up with the next cube's ring. Seconds to learn, hard to put down.",
+    "onetapjump.f2.title": "Chain your perfects",
+    "onetapjump.f2.desc":
+      "Dead centre counts as a PERFECT and builds your combo. Every point pays a diamond, and a long combo adds a bonus on top.",
+    "onetapjump.f3.title": "Let the wind carry you",
+    "onetapjump.f3.desc":
+      "Keep a streak alive and a gust rockets the ball up several platforms on its own, paying out every one it passes. It never runs on a schedule — each run rolls its own timing.",
+    "onetapjump.f4.title": "190 ball skins",
+    "onetapjump.f4.desc":
+      "Gradients, gemstones, runes, emoji, flags and galaxies. Spend your diamonds and show up on the world board as your own ball.",
+    "onetapjump.stat1": "Ball Skins",
+    "onetapjump.stat2": "Themes",
+    "onetapjump.stat3": "Languages",
+    "onetapjump.stat4": "Offline",
+    "onetapjump.status": "Coming soon to the App Store",
 
     "safeoto.badge": "Live on the App Store",
     "safeoto.tagline": "Safe · Fast · Easy",

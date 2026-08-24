@@ -77,8 +77,8 @@ export default function HomeHero() {
   };
 
   const stats = [
-    { v: 2, s: "", label: t("home.stat1") },
-    { v: 12, s: "+", label: t("home.stat2") },
+    { v: 3, s: "", label: t("home.stat1") },
+    { v: 13, s: "+", label: t("home.stat2") },
     { v: 6, s: "+", label: t("home.stat3") },
     { v: 2, s: "", label: t("home.stat4") },
   ];

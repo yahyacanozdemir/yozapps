@@ -32,6 +32,38 @@ export const holesConfig: ShowcaseConfig = {
   ],
 };
 
+export const oneTapJumpConfig: ShowcaseConfig = {
+  id: "onetapjump",
+  prefix: "onetapjump",
+  letters: "ONE TAP|JUMP",
+  icon: "/onetapjump/icon.png",
+  introPhone: "/onetapjump/raw/1.png",
+  featureImages: [
+    "/onetapjump/raw/2.png",
+    "/onetapjump/raw/3.png",
+    "/onetapjump/raw/4.png",
+    "/onetapjump/raw/5.png",
+  ],
+  gallery: [
+    "/onetapjump/screen-1.png",
+    "/onetapjump/screen-2.png",
+    "/onetapjump/screen-3.png",
+    "/onetapjump/screen-4.png",
+    "/onetapjump/screen-5.png",
+    "/onetapjump/screen-6.png",
+  ],
+  keywords: [
+    "one tap", "jump", "climb", "timing", "combo", "arcade",
+    "endless", "one hand", "reflex", "skins", "leaderboard", "minimal",
+  ],
+  stats: [
+    { v: 190, s: "", labelKey: "onetapjump.stat1" },
+    { v: 20, s: "", labelKey: "onetapjump.stat2" },
+    { v: 8, s: "", labelKey: "onetapjump.stat3" },
+    { v: 100, s: "%", labelKey: "onetapjump.stat4" },
+  ],
+};
+
 export const safeotoConfig: ShowcaseConfig = {
   id: "safeoto",
   prefix: "safeoto",

@@ -28,6 +28,16 @@ const TEASERS: Teaser[] = [
     badgeKey: "holes.status",
   },
   {
+    href: "/apps/onetapjump/",
+    storeUrl: "https://apps.apple.com/tr/developer/yahya-can-ozdemir/id1895136077",
+    icon: "/onetapjump/icon.png",
+    visual: "/onetapjump/screen-1.png",
+    name: "One Tap Jump",
+    taglineKey: "onetapjump.tagline",
+    lineKey: "teaser.onetapjump.line",
+    badgeKey: "onetapjump.status",
+  },
+  {
     href: "/apps/safeoto/",
     storeUrl: "https://apps.apple.com/tr/app/safe-oto/id6763045878",
     icon: "/safeoto/icon.jpg",

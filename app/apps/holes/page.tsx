@@ -17,9 +17,9 @@ export default function HolesPage() {
       <Nav />
       <AppShowcase config={holesConfig} />
       <DetailNav
-        nextHref="/apps/safeoto/"
-        nextName="Safe Oto"
-        nextIcon="/safeoto/icon.jpg"
+        nextHref="/apps/onetapjump/"
+        nextName="One Tap Jump"
+        nextIcon="/onetapjump/icon.png"
       />
       <Footer />
     </main>

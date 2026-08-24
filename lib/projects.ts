@@ -15,6 +15,16 @@ export interface Project {
 export const projects: Project[] = [
   {
     year: 2026,
+    name: "One Tap Jump",
+    tr: "Tek dokunuşla oynanan dikey tırmanış oyunu: basılı tut, nişan al, zıpla. 190 top stili, 20 tema ve dünya sıralaması. App Store'da yayına hazırlanıyor.",
+    en: "A one-touch vertical climb: hold to aim, release to leap. 190 ball skins, 20 themes and a world leaderboard. Preparing for its App Store release.",
+    tech: ["iOS", "Swift", "SpriteKit", "Firebase"],
+    url: "/apps/onetapjump",
+    store: true,
+    flagship: true,
+  },
+  {
+    year: 2026,
     name: "Holes",
     tr: "Stüdyomuzun ilk oyunu: eğ-dengede tut-kaç fikri üzerine kurulu, 500+ seviyeli minimalist denge oyunu. App Store'da yayına hazırlanıyor.",
     en: "Our studio's first game: a minimalist balance game built on tilt-balance-escape, with 500+ levels. Preparing for its App Store release.",

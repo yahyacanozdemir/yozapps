@@ -11,8 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 export interface ShowcaseConfig {
   id: string;
-  prefix: "holes" | "safeoto";
-  letters: string; // pinli girişte harf harf açılan isim
+  prefix: "holes" | "safeoto" | "onetapjump";
+  /** Pinli girişte harf harf açılan isim. "|" satır sonu demek (ör. "ONE TAP|JUMP"). */
+  letters: string;
   icon: string;
   introPhone: string;
   featureImages: [string, string, string, string];
@@ -233,6 +234,10 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
     return () => ctx.revert();
   }, []);
 
+  // Wordmark "|" ile satirlara bolunur; duz metin hali alt/etiketlerde kullanilir.
+  const wordmarkLines = config.letters.split("|");
+  const wordmarkText = wordmarkLines.join(" ");
+
   const features = config.featureImages.map((img, i) => ({
     img,
     title: t(`${p}.f${i + 1}.title` as DictKey),
@@ -276,10 +281,20 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
           {t(`${p}.badge` as DictKey)}
         </span>
 
-        <h2 className="app-title relative z-10 font-display font-bold text-[clamp(2.6rem,11vw,9rem)] leading-none select-none whitespace-nowrap">
-          {config.letters.split("").map((ch, i) => (
-            <span key={i} className="app-letter inline-block">
-              {ch === " " ? " " : ch}
+        <h2
+          className={`app-title relative z-10 font-display font-bold leading-none select-none text-center ${
+            wordmarkLines.length > 1
+              ? "text-[clamp(2rem,7.5vw,6rem)]"
+              : "text-[clamp(2.6rem,11vw,9rem)]"
+          }`}
+        >
+          {wordmarkLines.map((line, li) => (
+            <span key={li} className="block whitespace-nowrap">
+              {line.split("").map((ch, i) => (
+                <span key={i} className="app-letter inline-block">
+                  {ch === " " ? "\u00A0" : ch}
+                </span>
+              ))}
             </span>
           ))}
         </h2>
@@ -291,7 +306,7 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
         <div className="app-hero-phone relative z-10 mt-8 w-[210px] sm:w-[250px]">
           <Image
             src={config.introPhone}
-            alt={config.letters}
+            alt={wordmarkText}
             width={760}
             height={1650}
             className="rounded-[2rem] shadow-2xl shadow-black/40 ring-1 ring-border-c"
@@ -365,7 +380,7 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
             >
               <Image
                 src={src}
-                alt={`${config.letters} screenshot ${i + 1}`}
+                alt={`${wordmarkText} screenshot ${i + 1}`}
                 width={760}
                 height={1650}
                 className="rounded-[2rem] shadow-2xl shadow-black/30 ring-1 ring-border-c"
@@ -421,13 +436,13 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
         >
           <Image
             src={config.icon}
-            alt={`${config.letters} icon`}
+            alt={`${wordmarkText} icon`}
             width={88}
             height={88}
             className="mx-auto rounded-[1.4rem] shadow-xl shadow-accent/25 ring-1 ring-border-c"
           />
           <h3 className="mt-6 font-display font-bold text-2xl sm:text-4xl">
-            {config.letters}: {t(`${p}.tagline` as DictKey)}
+            {wordmarkText}: {t(`${p}.tagline` as DictKey)}
           </h3>
 
           {config.storeUrl ? (

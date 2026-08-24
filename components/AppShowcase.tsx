@@ -89,6 +89,9 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
     const rootEl = root.current;
     if (!rootEl) return;
 
+    // gsap.context DOM dinleyicilerini geri almaz; onları ayrı topluyoruz.
+    const cleanups: Array<() => void> = [];
+
     const ctx = gsap.context(() => {
       // ---- 1a) Giriş: sayfa açılır açılmaz kendiliğinden oynayan yavaş açılış.
       // Scroll'a bağlı değil; kullanıcı hiç kaydırmasa da ilk içerik süzülerek belirir.
@@ -191,7 +194,7 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
       const track = rootEl.querySelector<HTMLElement>(".gallery-track");
       if (track) {
         const scrollAmount = () => track.scrollWidth - window.innerWidth;
-        gsap.to(track, {
+        const trackTween = gsap.to(track, {
           x: () => -scrollAmount(),
           ease: "none",
           scrollTrigger: {
@@ -228,10 +231,149 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
             }
           );
         });
+
+        // ---- 5) Galeride doğrudan yatay kaydırma ----
+        // Kullanıcı bu alanda yatay kaydırmayı deniyor ama Lenis'in
+        // gestureOrientation'ı dikey olduğu için yatay girdi hiç işlenmiyordu.
+        //
+        // Yatay hareketi *sayfa kaydırmasına* çeviriyoruz: pin mesafesi
+        // (end: "+=" + scrollAmount()) yatay yol uzunluğuna eşit olduğundan
+        // 1 px yatay girdi = 1 px kaydırma, yani birebir. Böylece track,
+        // ilerleme çubuğu ve kart dönüşleri tek kaynaktan sürülmeye devam
+        // eder — mevcut dikey akışa hiç dokunmuyoruz.
+        const pinEl = rootEl.querySelector<HTMLElement>(".gallery-pin");
+        const st = trackTween.scrollTrigger;
+
+        if (pinEl && st) {
+          type LenisLike = {
+            scrollTo: (
+              t: number,
+              o?: { immediate?: boolean; force?: boolean; duration?: number }
+            ) => void;
+          };
+          const lenis = () =>
+            (window as unknown as { __lenis?: LenisLike }).__lenis;
+
+          const pos = () =>
+            window.scrollY || document.documentElement.scrollTop || 0;
+
+          // Sadece bölüm pinliyken devralıyoruz; dışındayken yatay girdi
+          // sayfanın kendi davranışında kalır.
+          const pinned = () => pos() >= st.start - 1 && pos() <= st.end + 1;
+
+          // Pin aralığına kilitliyoruz: yatay girdi galeriyi gezdirir,
+          // asla bölümden dışarı fırlatmaz.
+          const goTo = (y: number, duration?: number) => {
+            const target = Math.max(st.start, Math.min(st.end, y));
+            const l = lenis();
+            if (l) l.scrollTo(target, duration ? { duration } : { immediate: true, force: true });
+            else window.scrollTo(0, target);
+          };
+
+          // --- Tekerlek / trackpad ---
+          // Eksen kilidi: trackpad'de çapraz kaydırmada dx/dy kare kare yer
+          // değiştirebilir; kilit olmadan yatay devralma ile dikey kaydırma
+          // arasında zıplar. İlk olayda eksen seçilir, hareket durunca serbest.
+          let wheelAxis: "x" | "y" | null = null;
+          let wheelIdle: ReturnType<typeof setTimeout> | undefined;
+
+          const onWheel = (e: WheelEvent) => {
+            // Shift+tekerlek masaüstünde yatay kaydırma alışkanlığıdır.
+            const dx = e.shiftKey ? e.deltaY || e.deltaX : e.deltaX;
+            const dy = e.shiftKey ? 0 : e.deltaY;
+
+            if (wheelAxis === null) wheelAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+            clearTimeout(wheelIdle);
+            wheelIdle = setTimeout(() => { wheelAxis = null; }, 160);
+
+            if (wheelAxis !== "x" || dx === 0) return; // dikey niyet: Lenis'e bırak
+            if (!pinned()) return;
+            e.preventDefault();
+            e.stopPropagation(); // Lenis window'da dinliyor; görmesin
+            goTo(pos() + dx);
+          };
+
+          // --- Dokunma ---
+          let active = false;
+          let axis: "x" | "y" | null = null;
+          let sx = 0;
+          let sy = 0;
+          let base = 0;
+          let lastX = 0;
+          let lastT = 0;
+          let vx = 0; // px/ms
+
+          const onTouchStart = (e: TouchEvent) => {
+            active = false;
+            axis = null;
+            vx = 0;
+            if (e.touches.length !== 1 || !pinned()) return;
+            active = true;
+            sx = lastX = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+            lastT = e.timeStamp;
+            base = pos();
+          };
+
+          const onTouchMove = (e: TouchEvent) => {
+            if (!active || e.touches.length !== 1) return;
+            const x = e.touches[0].clientX;
+            const dx = x - sx;
+            const dy = e.touches[0].clientY - sy;
+
+            if (!axis) {
+              if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; // eşik
+              // Yatay için belirgin baskınlık şart; şüphede kalırsak
+              // dikeyi tamamen serbest bırakıyoruz.
+              axis = Math.abs(dx) > Math.abs(dy) * 1.3 ? "x" : "y";
+              if (axis === "y") {
+                active = false;
+                return;
+              }
+            }
+
+            const dt = e.timeStamp - lastT;
+            if (dt > 0) vx = (x - lastX) / dt;
+            lastX = x;
+            lastT = e.timeStamp;
+
+            e.preventDefault();
+            e.stopPropagation();
+            goTo(base - dx); // sola kaydır = ileri
+          };
+
+          const onTouchEnd = (e: TouchEvent) => {
+            // Savurma (flick) atalet: parmak kalktıktan sonra doğal devam.
+            if (active && axis === "x" && Math.abs(vx) > 0.15) {
+              const stale = e.timeStamp - lastT > 120; // durup kaldırdıysa atalet yok
+              if (!stale) goTo(pos() - vx * 220, 0.5);
+            }
+            active = false;
+            axis = null;
+          };
+
+          pinEl.addEventListener("wheel", onWheel, { passive: false });
+          pinEl.addEventListener("touchstart", onTouchStart, { passive: true });
+          pinEl.addEventListener("touchmove", onTouchMove, { passive: false });
+          pinEl.addEventListener("touchend", onTouchEnd, { passive: true });
+          pinEl.addEventListener("touchcancel", onTouchEnd, { passive: true });
+
+          cleanups.push(() => {
+            clearTimeout(wheelIdle);
+            pinEl.removeEventListener("wheel", onWheel);
+            pinEl.removeEventListener("touchstart", onTouchStart);
+            pinEl.removeEventListener("touchmove", onTouchMove);
+            pinEl.removeEventListener("touchend", onTouchEnd);
+            pinEl.removeEventListener("touchcancel", onTouchEnd);
+          });
+        }
       }
     }, root);
 
-    return () => ctx.revert();
+    return () => {
+      cleanups.forEach((fn) => fn());
+      ctx.revert();
+    };
   }, []);
 
   // Wordmark "|" ile satirlara bolunur; duz metin hali alt/etiketlerde kullanilir.
@@ -360,7 +502,10 @@ export default function AppShowcase({ config }: { config: ShowcaseConfig }) {
       </section>
 
       {/* ---- Yatay galeri (pinli) ---- */}
-      <section className="gallery-pin relative h-svh overflow-hidden">
+      {/* touch-pan-y: dikey kaydırma tarayıcıda kalır, yatay jest bize gelir
+          (preventDefault edilebilir olması için şart). overscroll-x-contain
+          iOS'un geri-kaydırma ve yatay lastik efektini engeller. */}
+      <section className="gallery-pin relative h-svh overflow-hidden touch-pan-y overscroll-x-contain">
         <div className="absolute top-10 sm:top-14 inset-x-0 text-center z-10 px-4">
           <h3 className="font-display font-bold text-3xl sm:text-5xl">
             {t("gallery.title")}

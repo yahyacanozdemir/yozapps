@@ -30,6 +30,12 @@ export const oneTapJumpPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
       },
       {
+        h: "Veri sorumlusu",
+        p: [
+          `Uygulama, bağımsız mobil uygulama stüdyosu Yozapps (yozapps.com) tarafından geliştirilir ve yayınlanır. Bu politika kapsamındaki veriler bakımından veri sorumlusu Yozapps'tir. İletişim: ${mail}`,
+        ],
+      },
+      {
         h: "Cihazınızda saklanan veriler",
         p: [
           "En iyi skor, elmas bakiyesi, sahip olunan ve seçili top görünümleri, sıralama profiliniz ile dil, ses, titreşim ve bildirim tercihleri cihazınızda yerel olarak tutulur. Uygulamayı sildiğinizde bu veriler de silinir.",
@@ -56,6 +62,15 @@ export const oneTapJumpPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
         p: [
           "Bu hizmetler verileri kendi gizlilik politikalarına göre işler: Google (policies.google.com/privacy), RevenueCat (revenuecat.com/privacy).",
+          "Google'ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl kullandığını policies.google.com/technologies/partner-sites adresinden, reklam kişiselleştirme tercihlerinizi adssettings.google.com adresinden inceleyebilirsiniz.",
+        ],
+      },
+      {
+        h: "Hukuki dayanaklar",
+        li: [
+          "Kişiselleştirilmiş reklam ve reklam kimliği (IDFA) kullanımı: açık rızanız (ATT izni ve Avrupa'da Google onay penceresi). Rızanızı istediğiniz zaman geri alabilirsiniz.",
+          "Kişiselleştirilmemiş reklam, analitik ve çökme raporları: Uygulamayı ücretsiz sunmak, iyileştirmek ve güvenli çalıştırmak yönündeki meşru menfaatimiz.",
+          "Satın alma doğrulama ve geri yükleme: sizinle yaptığımız sözleşmenin ifası.",
         ],
       },
       {
@@ -110,6 +125,12 @@ export const oneTapJumpPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
       },
       {
+        h: "Who we are",
+        p: [
+          `The App is developed and published by Yozapps (yozapps.com), an independent mobile app studio, which is the data controller for the data described in this policy. Contact: ${mail}`,
+        ],
+      },
+      {
         h: "Data stored on your device",
         p: [
           "Your best score, diamond balance, owned and selected ball styles, leaderboard profile, and your language, sound, haptics and notification preferences are stored locally on your device and are deleted when you delete the App.",
@@ -136,6 +157,15 @@ export const oneTapJumpPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
         p: [
           "These services process data under their own privacy policies: Google (policies.google.com/privacy), RevenueCat (revenuecat.com/privacy).",
+          "Learn how Google uses information from apps that use its services at policies.google.com/technologies/partner-sites and manage ad personalization at adssettings.google.com.",
+        ],
+      },
+      {
+        h: "Legal bases",
+        li: [
+          "Personalized ads and use of the advertising identifier (IDFA): your consent (ATT permission and, in Europe, Google's consent form). You can withdraw it at any time.",
+          "Non-personalized ads, analytics and crash reporting: our legitimate interest in offering the App for free, improving it and keeping it running reliably.",
+          "Purchase validation and restoring purchases: performance of our contract with you.",
         ],
       },
       {
@@ -171,6 +201,89 @@ export const oneTapJumpPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         p: [
           `We may update this policy; the current version is always available on this page with its effective date shown above. Questions: ${mail}`,
         ],
+      },
+    ],
+  },
+};
+
+export const oneTapJumpSupport: { tr: LegalDoc; en: LegalDoc } = {
+  tr: {
+    title: "One Tap Jump Destek",
+    intro: `Bir sorun mu yaşıyorsunuz ya da öneriniz mi var? Aşağıdaki sık sorulan sorulara göz atın veya bize ${mail} adresinden yazın. Genellikle 2 iş günü içinde yanıt veririz.`,
+    sections: [
+      {
+        h: "Nasıl oynanır?",
+        p: [
+          "Ekrana basılı tutarak nişan alın, bırakarak zıplayın. Olabildiğince yükseğe tırmanın ve en iyi skorunuzu geliştirin.",
+        ],
+      },
+      {
+        h: "Dünya sıralaması",
+        p: [
+          "Profil ekranından bir takma ad ve ülke seçerek sıralamaya katılabilirsiniz. Aynı ekrandaki ayrılma seçeneğiyle istediğiniz an listeden çıkabilirsiniz; kaydınız ve takma adınız sunucularımızdan silinir. Gerçek adınızı takma ad olarak kullanmamanızı öneririz.",
+        ],
+      },
+      {
+        h: "Reklamları Kaldır satın alımım görünmüyor",
+        p: [
+          "Reklamları Kaldır satın alımı Apple hesabınıza bağlıdır. Uygulamayı yeniden yükledikten veya yeni bir cihaza geçtikten sonra görünmüyorsa aynı Apple hesabıyla giriş yaptığınızdan emin olun; sorun sürerse satın alma tarihini ve Apple makbuzundaki sipariş numarasını bize gönderin. Elmas paketleri tüketilebilir ürünlerdir ve geri yüklenmez.",
+        ],
+      },
+      {
+        h: "Reklamlar ve gizlilik",
+        p: [
+          "Takip iznini iOS Ayarlar › Gizlilik ve Güvenlik › Takip bölümünden değiştirebilirsiniz. Toplanan veriler hakkında ayrıntılar Gizlilik Politikası'nda yer alır.",
+        ],
+      },
+      {
+        h: "İade",
+        p: [
+          "Uygulama içi satın alımları Apple işlediği için iade talepleri reportaproblem.apple.com üzerinden yapılır.",
+        ],
+      },
+      {
+        h: "Bize ulaşın",
+        p: [`E-posta: ${mail}`, "Lütfen cihaz modelinizi, iOS sürümünüzü ve sorunu kısaca belirtin."],
+      },
+    ],
+  },
+  en: {
+    title: "One Tap Jump Support",
+    intro: `Having trouble or have a suggestion? Check the FAQ below or email us at ${mail}. We usually reply within 2 business days.`,
+    sections: [
+      {
+        h: "How do I play?",
+        p: [
+          "Hold the screen to aim and release to leap. Climb as high as you can and beat your best score.",
+        ],
+      },
+      {
+        h: "World leaderboard",
+        p: [
+          "Join the leaderboard from the Profile screen by choosing a nickname and country. You can leave at any time from the same screen; your entry and nickname are deleted from our servers. We recommend not using your real name as a nickname.",
+        ],
+      },
+      {
+        h: "My Remove Ads purchase is missing",
+        p: [
+          "Remove Ads is tied to your Apple Account. If it is missing after reinstalling or switching devices, make sure you are signed in with the same Apple Account; if the problem continues, send us the purchase date and the order ID from your Apple receipt. Diamond packs are consumable and cannot be restored.",
+        ],
+      },
+      {
+        h: "Ads and privacy",
+        p: [
+          "You can change tracking permission in iOS Settings › Privacy & Security › Tracking. See the Privacy Policy for details on the data we collect.",
+        ],
+      },
+      {
+        h: "Refunds",
+        p: [
+          "In-app purchases are processed by Apple, so refund requests are handled at reportaproblem.apple.com.",
+        ],
+      },
+      {
+        h: "Contact us",
+        p: [`Email: ${mail}`, "Please include your device model, iOS version and a short description of the issue."],
       },
     ],
   },

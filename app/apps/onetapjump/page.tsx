@@ -18,6 +18,7 @@ export default function OneTapJumpPage() {
       <Nav />
       <AppShowcase config={oneTapJumpConfig} />
       <nav className="mx-auto max-w-3xl px-4 pb-10 flex justify-center gap-6 text-sm text-fg-muted">
+        <Link href="/apps/onetapjump/support/" className="hover:text-fg transition-colors">Support · Destek</Link>
         <Link href="/apps/onetapjump/privacy/" className="hover:text-fg transition-colors">Privacy · Gizlilik</Link>
       </nav>
       <DetailNav

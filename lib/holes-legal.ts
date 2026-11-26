@@ -25,6 +25,12 @@ export const holesPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
       },
       {
+        h: "Veri sorumlusu",
+        p: [
+          `Uygulama, bağımsız mobil uygulama stüdyosu Yozapps (yozapps.com) tarafından geliştirilir ve yayınlanır. Bu politika kapsamındaki veriler bakımından veri sorumlusu Yozapps'tir. İletişim: ${mail}`,
+        ],
+      },
+      {
         h: "Cihazınızda saklanan veriler",
         p: [
           "Seviye ilerlemesi, elmas bakiyesi, sahip olunan ve seçili top stilleri, dil, ses, titreşim, bildirim ve tek el modu tercihleri cihazınızda yerel olarak tutulur. Uygulamayı sildiğinizde bu veriler de silinir.",
@@ -42,6 +48,15 @@ export const holesPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
         p: [
           "Bu hizmetler verileri kendi gizlilik politikalarına göre işler: Google (policies.google.com/privacy), RevenueCat (revenuecat.com/privacy).",
+          "Google'ın, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl kullandığını policies.google.com/technologies/partner-sites adresinden, reklam kişiselleştirme tercihlerinizi adssettings.google.com adresinden inceleyebilirsiniz.",
+        ],
+      },
+      {
+        h: "Hukuki dayanaklar",
+        li: [
+          "Kişiselleştirilmiş reklam ve reklam kimliği (IDFA) kullanımı: açık rızanız (ATT izni ve Avrupa'da Google onay penceresi). Rızanızı istediğiniz zaman geri alabilirsiniz.",
+          "Kişiselleştirilmemiş reklam, analitik ve çökme raporları: Uygulamayı ücretsiz sunmak, iyileştirmek ve güvenli çalıştırmak yönündeki meşru menfaatimiz.",
+          "Satın alma doğrulama ve geri yükleme: sizinle yaptığımız sözleşmenin ifası.",
         ],
       },
       {
@@ -93,6 +108,12 @@ export const holesPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
       },
       {
+        h: "Who we are",
+        p: [
+          `The App is developed and published by Yozapps (yozapps.com), an independent mobile app studio, which is the data controller for the data described in this policy. Contact: ${mail}`,
+        ],
+      },
+      {
         h: "Data stored on your device",
         p: [
           "Level progress, diamond balance, owned and selected ball styles, and your language, sound, haptics, notification and one-hand preferences are stored locally on your device and are deleted when you delete the App.",
@@ -110,6 +131,15 @@ export const holesPrivacy: { tr: LegalDoc; en: LegalDoc } = {
         ],
         p: [
           "These services process data under their own privacy policies: Google (policies.google.com/privacy), RevenueCat (revenuecat.com/privacy).",
+          "Learn how Google uses information from apps that use its services at policies.google.com/technologies/partner-sites and manage ad personalization at adssettings.google.com.",
+        ],
+      },
+      {
+        h: "Legal bases",
+        li: [
+          "Personalized ads and use of the advertising identifier (IDFA): your consent (ATT permission and, in Europe, Google's consent form). You can withdraw it at any time.",
+          "Non-personalized ads, analytics and crash reporting: our legitimate interest in offering the App for free, improving it and keeping it running reliably.",
+          "Purchase validation and restoring purchases: performance of our contract with you.",
         ],
       },
       {

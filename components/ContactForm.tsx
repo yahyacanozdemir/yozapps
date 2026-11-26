@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/lib/i18n";
+import { SUPPORT_EMAIL } from "@/lib/legal";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -23,7 +24,7 @@ export default function ContactForm() {
     const data = new FormData(form);
     setStatus("sending");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/yahyacanozdemir@gmail.com", {
+      const res = await fetch(`https://formsubmit.co/ajax/${SUPPORT_EMAIL}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({

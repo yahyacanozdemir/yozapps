@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["R42BDX5M5W.com.ozdemirapps.sillionairecity"],
+        "components": [{ "/": "/apps/sillionairecity/go/*", "comment": "Sillionaire City oyun içi bağlantılar" }]
+      }
+    ]
+  }
+}
